@@ -13,18 +13,18 @@
 <body class="bg-fundo text-slate-800 antialiased">
 
   <!-- No celular: um embaixo do outro (barra no topo, conteúdo abaixo).
-       No desktop (md:flex): barra à esquerda, conteúdo à direita. -->
-  <div class="md:flex md:min-h-screen">
+       A partir de 1024px (lg:flex): barra à esquerda, conteúdo à direita. -->
+  <div class="lg:flex lg:min-h-screen">
 
     <!-- ===================== BARRA LATERAL ===================== -->
-    <aside class="bg-white border-b border-slate-200 md:w-64 md:shrink-0 md:border-b-0 md:border-r md:flex md:flex-col">
+    <aside class="bg-white border-b border-slate-200 lg:w-64 lg:shrink-0 lg:border-b-0 lg:border-r lg:flex lg:flex-col">
 
-      <!-- Topo: logo + botão ☰ (o botão some no desktop com md:hidden) -->
-      <div class="flex items-center justify-between px-5 py-4 md:py-6">
+      <!-- Topo: logo + botão ☰ (o botão some a partir de 1024px com lg:hidden) -->
+      <div class="flex items-center justify-between px-5 py-4 lg:py-6">
         <a href="index.html" class="text-2xl font-bold text-slate-900">My Fintech</a>
 
         <!-- O label é o "botão". Clicar nele = clicar no checkbox de id="menu". -->
-        <label for="menu" class="cursor-pointer rounded-lg p-2 hover:bg-slate-100 md:hidden" aria-label="Abrir menu">
+        <label for="menu" class="cursor-pointer rounded-lg p-2 hover:bg-slate-100 lg:hidden" aria-label="Abrir menu">
           <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -35,8 +35,8 @@
       <input type="checkbox" id="menu" class="peer hidden">
 
       <!-- Menu: escondido no celular (hidden), aparece quando o checkbox é marcado
-           (peer-checked:block) e fica sempre visível no desktop (md:block). -->
-      <nav class="hidden px-3 pb-4 peer-checked:block md:block md:flex-1">
+           (peer-checked:block) e fica sempre visível a partir de 1024px (lg:block). -->
+      <nav class="hidden px-3 pb-4 peer-checked:block lg:block lg:flex-1">
         <ul class="space-y-1">
           <li>
             <!-- Item ATIVO: fundo verde-claro + texto verde -->
@@ -73,14 +73,14 @@
       </nav>
 
       <!-- Usuário no rodapé da barra: só aparece no desktop -->
-      <div class="hidden items-center gap-3 border-t border-slate-200 px-5 py-4 md:flex">
+      <div class="hidden items-center gap-3 border-t border-slate-200 px-5 py-4 lg:flex">
         <span class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 text-sm font-semibold">SP</span>
         <span class="text-sm font-medium">Sandro Pessoa</span>
       </div>
     </aside>
 
     <!-- ===================== CONTEÚDO ===================== -->
-    <main class="flex-1 space-y-8 p-5 md:p-10">
+    <main class="min-w-0 flex-1 space-y-8 p-5 md:p-10">
 
       <!-- Título da página -->
       <header>
@@ -89,11 +89,12 @@
       </header>
 
       <!-- ---------- 1. RESUMO (saldo, entradas, saídas) ----------
-           1 coluna no celular, 3 colunas a partir de md. -->
-      <section class="grid grid-cols-1 gap-4 md:grid-cols-3" aria-label="Resumo da conta">
+           1 coluna no celular; 2 colunas a partir de sm (saldo ocupa a linha toda);
+           3 colunas só a partir de xl (1280px), quando sobra espaço ao lado da barra lateral. -->
+      <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-label="Resumo da conta">
 
         <!-- CARD MODELO (pronto): use ele como referência de estilo para os outros dois -->
-        <article class="rounded-xl bg-marca p-6 text-white shadow-sm">
+        <article class="rounded-xl bg-marca p-6 text-white shadow-sm sm:col-span-2 xl:col-span-1">
           <p class="text-sm text-white/80">Saldo disponível</p>
           <p class="mt-2 text-3xl font-bold">R$ 8.450,00</p>
         </article>
@@ -162,14 +163,14 @@
 
         <!-- Lista de movimentações (ul com 3 li).
              divide-y: linha divisória entre os itens, sem precisar de borda em cada um.
-             No celular: nome em cima e data embaixo (bloco). No desktop (md:flex): nome e data na mesma linha. -->
+             No celular: nome em cima e data embaixo (bloco). A partir de 1024px (lg:flex): nome e data na mesma linha. -->
         <ul class="divide-y divide-slate-100">
           <li class="flex items-center gap-3 py-3 md:gap-4">
             <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-marca-clara text-entrada">
               <!-- ícone maleta (colar o SVG aqui no passo 4) -->
             </div>
             <div class="min-w-0 flex-1 md:flex md:items-center md:justify-between md:gap-4">
-              <p class="truncate font-medium text-slate-800">Salário</p>
+              <p class="font-medium text-slate-800">Salário</p>
               <time datetime="2026-10-07" class="text-sm text-slate-500">07 out. 2026</time>
             </div>
             <p class="shrink-0 font-semibold text-entrada md:w-36 md:text-right">+ R$ 9.200,00</p>
@@ -179,7 +180,7 @@
               <!-- ícone raio (colar o SVG aqui no passo 4) -->
             </div>
             <div class="min-w-0 flex-1 md:flex md:items-center md:justify-between md:gap-4">
-              <p class="truncate font-medium text-slate-800">Conta de energia</p>
+              <p class="font-medium text-slate-800">Conta de energia</p>
               <time datetime="2026-10-06" class="text-sm text-slate-500">06 out. 2026</time>
             </div>
             <p class="shrink-0 font-semibold text-saida md:w-36 md:text-right">− R$ 180,00</p>
@@ -189,7 +190,7 @@
               <!-- ícone seta diagonal (colar o SVG aqui no passo 4) -->
             </div>
             <div class="min-w-0 flex-1 md:flex md:items-center md:justify-between md:gap-4">
-              <p class="truncate font-medium text-slate-800">Transferência enviada</p>
+              <p class="font-medium text-slate-800">Transferência enviada</p>
               <time datetime="2026-10-05" class="text-sm text-slate-500">05 out. 2026</time>
             </div>
             <p class="shrink-0 font-semibold text-saida md:w-36 md:text-right">− R$ 570,00</p>
