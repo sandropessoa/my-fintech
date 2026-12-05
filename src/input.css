@@ -4,6 +4,28 @@
 
 @import "tailwindcss";
 
+/* Fontes do protótipo, guardadas DENTRO do projeto (dist/fonts) para funcionar sem internet.
+   O caminho "../fonts/" é relativo ao CSS gerado (dist/css/styles.css). */
+@font-face {
+  font-family: "Lobster";
+  src: url("../fonts/lobster.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kreon";
+  src: url("../fonts/kreon.woff2") format("woff2");
+  font-weight: 300 700; /* fonte variável: um arquivo só serve para todos os pesos */
+  font-display: swap;
+}
+@font-face {
+  font-family: "42dot Sans";
+  src: url("../fonts/42dot-sans.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+
 /* Identidade visual da My Fintech: cores EXATAS do protótipo no Figma.
    Cada cor aqui vira classe: bg-menu, text-entrada, bg-saldo/63 etc.
    O "/63" depois da cor é a opacidade (63%), igual à opacidade usada no Figma. */
@@ -20,4 +42,8 @@
   --color-saida: #d70101;         /* valores negativos (−) e traço dos ícones de saída */
   --color-divisor: #cccccc;       /* linhas entre as movimentações */
   --color-avatar: #d9d9d9;        /* círculo com as iniciais do usuário */
+  /* Fontes: viram as classes font-logo, font-titulo e font-texto */
+  --font-logo: "Lobster", cursive;          /* logo MyFintech */
+  --font-titulo: "Kreon", Georgia, serif;   /* títulos, valores, cards e lista */
+  --font-texto: "42dot Sans", sans-serif;   /* menu lateral e subtítulo */
 }

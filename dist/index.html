@@ -10,7 +10,7 @@
 
 <!-- MOBILE FIRST: as classes sem prefixo valem para todas as telas.
      As classes com md: só passam a valer a partir de 768px. -->
-<body class="bg-white text-black antialiased">
+<body class="bg-white font-titulo text-black antialiased">
 
   <!-- No celular: um embaixo do outro (barra no topo, conteúdo abaixo).
        A partir de 1024px (lg:flex): barra à esquerda, conteúdo à direita. -->
@@ -21,7 +21,7 @@
 
       <!-- Topo: logo + botão ☰ (o botão some a partir de 1024px com lg:hidden) -->
       <div class="flex items-center justify-between px-5 py-4 lg:py-6">
-        <a href="index.html" class="text-2xl font-bold text-black">My Fintech</a>
+        <a href="index.html" class="font-logo text-3xl text-black">My Fintech</a>
 
         <!-- O label é o "botão". Clicar nele = clicar no checkbox de id="menu". -->
         <label for="menu" class="cursor-pointer rounded-lg p-2 hover:bg-menu-ativo lg:hidden" aria-label="Abrir menu">
@@ -36,7 +36,7 @@
 
       <!-- Menu: escondido no celular (hidden), aparece quando o checkbox é marcado
            (peer-checked:block) e fica sempre visível a partir de 1024px (lg:block). -->
-      <nav class="hidden px-3 pb-4 peer-checked:block lg:block lg:flex-1">
+      <nav class="hidden px-3 pb-4 font-texto peer-checked:block lg:block lg:flex-1">
         <ul class="space-y-1">
           <li>
             <!-- Item ATIVO: fundo verde-claro + texto verde -->
@@ -85,7 +85,7 @@
       <!-- Título da página -->
       <header>
         <h1 class="text-3xl font-bold text-black md:text-4xl">Início</h1>
-        <p class="mt-1 text-black">Acompanhe sua vida financeira</p>
+        <p class="mt-1 font-texto text-black">Acompanhe sua vida financeira</p>
       </header>
 
       <!-- ---------- 1. RESUMO (saldo, entradas, saídas) ----------

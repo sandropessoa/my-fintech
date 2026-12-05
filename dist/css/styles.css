@@ -8,12 +8,6 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --color-slate-100: oklch(96.8% 0.007 247.896);
-    --color-slate-200: oklch(92.9% 0.013 255.508);
-    --color-slate-500: oklch(55.4% 0.046 257.417);
-    --color-slate-600: oklch(44.6% 0.043 257.281);
-    --color-slate-800: oklch(27.9% 0.041 260.031);
-    --color-slate-900: oklch(20.8% 0.042 265.755);
     --color-black: #000;
     --color-white: #fff;
     --spacing: 0.25rem;
@@ -50,6 +44,9 @@
     --color-saida: #d70101;
     --color-divisor: #cccccc;
     --color-avatar: #d9d9d9;
+    --font-logo: "Lobster", cursive;
+    --font-titulo: "Kreon", Georgia, serif;
+    --font-texto: "42dot Sans", sans-serif;
   }
 }
 @layer base {
@@ -404,6 +401,15 @@
   .text-center {
     text-align: center;
   }
+  .font-logo {
+    font-family: var(--font-logo);
+  }
+  .font-texto {
+    font-family: var(--font-texto);
+  }
+  .font-titulo {
+    font-family: var(--font-titulo);
+  }
   .text-2xl {
     font-size: var(--text-2xl);
     line-height: var(--tw-leading, var(--text-2xl--line-height));
@@ -549,6 +555,24 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
+}
+@font-face {
+  font-family: "Lobster";
+  src: url("../fonts/lobster.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kreon";
+  src: url("../fonts/kreon.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "42dot Sans";
+  src: url("../fonts/42dot-sans.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
 }
 @property --tw-space-y-reverse {
   syntax: "*";
