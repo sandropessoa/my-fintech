@@ -160,12 +160,41 @@
           <a href="#" class="whitespace-nowrap text-sm font-semibold text-marca hover:underline">Ver extrato ›</a>
         </div>
 
-        <!-- TODO (você): lista (ul) com 3 itens (li):
-               Salário            07 out. 2026   + R$ 9.200,00  (verde)
-               Conta de energia   06 out. 2026   − R$ 180,00    (vermelho)
-               Transferência env. 05 out. 2026   − R$ 570,00    (vermelho)
-             Dica: cada li com flex, items-center, justify-between e uma linha divisória (divide-y no ul).
-             No celular, a data pode ficar embaixo do nome para não apertar. -->
+        <!-- Lista de movimentações (ul com 3 li).
+             divide-y: linha divisória entre os itens, sem precisar de borda em cada um.
+             No celular: nome em cima e data embaixo (bloco). No desktop (md:flex): nome e data na mesma linha. -->
+        <ul class="divide-y divide-slate-100">
+          <li class="flex items-center gap-3 py-3 md:gap-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-marca-clara text-entrada">
+              <!-- ícone maleta (colar o SVG aqui no passo 4) -->
+            </div>
+            <div class="min-w-0 flex-1 md:flex md:items-center md:justify-between md:gap-4">
+              <p class="truncate font-medium text-slate-800">Salário</p>
+              <time datetime="2026-10-07" class="text-sm text-slate-500">07 out. 2026</time>
+            </div>
+            <p class="shrink-0 font-semibold text-entrada md:w-36 md:text-right">+ R$ 9.200,00</p>
+          </li>
+          <li class="flex items-center gap-3 py-3 md:gap-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-saida-clara text-saida">
+              <!-- ícone raio (colar o SVG aqui no passo 4) -->
+            </div>
+            <div class="min-w-0 flex-1 md:flex md:items-center md:justify-between md:gap-4">
+              <p class="truncate font-medium text-slate-800">Conta de energia</p>
+              <time datetime="2026-10-06" class="text-sm text-slate-500">06 out. 2026</time>
+            </div>
+            <p class="shrink-0 font-semibold text-saida md:w-36 md:text-right">− R$ 180,00</p>
+          </li>
+          <li class="flex items-center gap-3 py-3 md:gap-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-saida-clara text-saida">
+              <!-- ícone seta diagonal (colar o SVG aqui no passo 4) -->
+            </div>
+            <div class="min-w-0 flex-1 md:flex md:items-center md:justify-between md:gap-4">
+              <p class="truncate font-medium text-slate-800">Transferência enviada</p>
+              <time datetime="2026-10-05" class="text-sm text-slate-500">05 out. 2026</time>
+            </div>
+            <p class="shrink-0 font-semibold text-saida md:w-36 md:text-right">− R$ 570,00</p>
+          </li>
+        </ul>
       </section>
 
     </main>
