@@ -98,11 +98,30 @@
           <p class="mt-2 text-3xl font-bold">R$ 8.450,00</p>
         </article>
 
-        <!-- TODO (você): card "Entradas do mês" — R$ 9.200,00
-             Dica: fundo branco (bg-white), borda/sombra suave, ícone ↑ num círculo bg-marca-clara text-entrada. -->
+        <!-- CARD ENTRADAS
+             flex + items-center + gap-4: ícone à esquerda e textos à direita, centralizados na vertical -->
+        <article class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <!-- Espaço reservado do ícone: círculo de 48px (h-12 w-12), verde-claro, que não encolhe (shrink-0).
+               text-entrada: a cor que o SVG vai herdar quando você colar o ícone aqui. -->
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-marca-clara text-entrada">
+            <!-- ícone seta ↑ (colar o SVG aqui no passo 4) -->
+          </div>
+          <div>
+            <p class="text-sm text-slate-500">Entradas do mês</p>
+            <p class="mt-1 text-2xl font-bold text-slate-900">R$ 9.200,00</p>
+          </div>
+        </article>
 
-        <!-- TODO (você): card "Saídas do mês" — R$ 750,00
-             Dica: igual ao de entradas, mas com bg-saida-clara e text-saida. -->
+        <!-- CARD SAÍDAS: mesma estrutura do de Entradas; muda só o texto, o valor e as cores (vermelho) -->
+        <article class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-saida-clara text-saida">
+            <!-- ícone seta ↓ (colar o SVG aqui no passo 4) -->
+          </div>
+          <div>
+            <p class="text-sm text-slate-500">Saídas do mês</p>
+            <p class="mt-1 text-2xl font-bold text-slate-900">R$ 750,00</p>
+          </div>
+        </article>
       </section>
 
       <!-- ---------- 2. ACESSO RÁPIDO ---------- -->
