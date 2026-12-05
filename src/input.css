@@ -4,14 +4,20 @@
 
 @import "tailwindcss";
 
-/* Identidade visual da Fintech, tirada do Figma.
-   Cada cor aqui vira classe: bg-marca, text-marca, bg-marca-clara, text-entrada etc. */
+/* Identidade visual da My Fintech: cores EXATAS do protótipo no Figma.
+   Cada cor aqui vira classe: bg-menu, text-entrada, bg-saldo/63 etc.
+   O "/63" depois da cor é a opacidade (63%), igual à opacidade usada no Figma. */
 @theme {
-  --color-marca: #0e7a5a;        /* verde principal (card de saldo, botões, item ativo) */
-  --color-marca-escura: #0a5c44; /* hover */
-  --color-marca-clara: #e3f3ec;  /* fundo do item ativo do menu e ícones de entrada */
-  --color-fundo: #f4f6f8;        /* fundo da página */
-  --color-entrada: #0e7a5a;      /* valores positivos */
-  --color-saida: #c0262d;        /* valores negativos */
-  --color-saida-clara: #fde8e8;  /* fundo dos ícones de saída */
+  --color-menu: #94d0f6;          /* barra lateral e botões de Acesso rápido */
+  --color-menu-ativo: #dbebf5;    /* item selecionado do menu */
+  --color-saldo: #40ec62;         /* card de saldo (usado com 63% de opacidade) */
+  --color-card-entrada: #e3dddd;  /* card de entradas (63%) */
+  --color-card-saida: #f0ecec;    /* card de saídas (63%) */
+  --color-lista: #ede9e9;         /* fundo do bloco de últimas movimentações */
+  --color-icone-entrada: #087f63; /* círculo e traço dos ícones de entrada */
+  --color-icone-saida: #b11813;   /* círculo dos ícones de saída */
+  --color-entrada: #028400;       /* valores positivos (+) */
+  --color-saida: #d70101;         /* valores negativos (−) e traço dos ícones de saída */
+  --color-divisor: #cccccc;       /* linhas entre as movimentações */
+  --color-avatar: #d9d9d9;        /* círculo com as iniciais do usuário */
 }

@@ -10,21 +10,21 @@
 
 <!-- MOBILE FIRST: as classes sem prefixo valem para todas as telas.
      As classes com md: só passam a valer a partir de 768px. -->
-<body class="bg-fundo text-slate-800 antialiased">
+<body class="bg-white text-black antialiased">
 
   <!-- No celular: um embaixo do outro (barra no topo, conteúdo abaixo).
        A partir de 1024px (lg:flex): barra à esquerda, conteúdo à direita. -->
   <div class="lg:flex lg:min-h-screen">
 
     <!-- ===================== BARRA LATERAL ===================== -->
-    <aside class="bg-white border-b border-slate-200 lg:w-64 lg:shrink-0 lg:border-b-0 lg:border-r lg:flex lg:flex-col">
+    <aside class="bg-menu lg:w-64 lg:shrink-0 lg:flex lg:flex-col">
 
       <!-- Topo: logo + botão ☰ (o botão some a partir de 1024px com lg:hidden) -->
       <div class="flex items-center justify-between px-5 py-4 lg:py-6">
-        <a href="index.html" class="text-2xl font-bold text-slate-900">My Fintech</a>
+        <a href="index.html" class="text-2xl font-bold text-black">My Fintech</a>
 
         <!-- O label é o "botão". Clicar nele = clicar no checkbox de id="menu". -->
-        <label for="menu" class="cursor-pointer rounded-lg p-2 hover:bg-slate-100 lg:hidden" aria-label="Abrir menu">
+        <label for="menu" class="cursor-pointer rounded-lg p-2 hover:bg-menu-ativo lg:hidden" aria-label="Abrir menu">
           <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -40,31 +40,31 @@
         <ul class="space-y-1">
           <li>
             <!-- Item ATIVO: fundo verde-claro + texto verde -->
-            <a href="index.html" class="flex items-center gap-3 rounded-lg bg-marca-clara px-3 py-2.5 font-semibold text-marca">
+            <a href="index.html" class="flex items-center gap-3 rounded-lg bg-menu-ativo px-3 py-2.5 font-semibold text-black">
               <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
               Início
             </a>
           </li>
           <li>
-            <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 hover:bg-slate-100">
+            <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-black hover:bg-menu-ativo">
               <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M6 3h9l4 4v14H6z"/><path stroke-linecap="round" d="M9 12h7M9 16h7M9 8h3"/></svg>
               Extrato
             </a>
           </li>
           <li>
-            <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 hover:bg-slate-100">
+            <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-black hover:bg-menu-ativo">
               <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
               Pagamentos
             </a>
           </li>
           <li>
-            <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 hover:bg-slate-100">
+            <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-black hover:bg-menu-ativo">
               <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8h15l-4-4M20 16H5l4 4"/></svg>
               Transferências
             </a>
           </li>
           <li>
-            <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 hover:bg-slate-100">
+            <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-black hover:bg-menu-ativo">
               <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
               Metas financeiras
             </a>
@@ -73,8 +73,8 @@
       </nav>
 
       <!-- Usuário no rodapé da barra: só aparece no desktop -->
-      <div class="hidden items-center gap-3 border-t border-slate-200 px-5 py-4 lg:flex">
-        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 text-sm font-semibold">SP</span>
+      <div class="hidden items-center gap-3 px-5 py-4 lg:flex">
+        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-avatar text-sm font-semibold text-white">SP</span>
         <span class="text-sm font-medium">Sandro Pessoa</span>
       </div>
     </aside>
@@ -84,8 +84,8 @@
 
       <!-- Título da página -->
       <header>
-        <h1 class="text-3xl font-bold text-slate-900 md:text-4xl">Início</h1>
-        <p class="mt-1 text-slate-500">Acompanhe sua vida financeira</p>
+        <h1 class="text-3xl font-bold text-black md:text-4xl">Início</h1>
+        <p class="mt-1 text-black">Acompanhe sua vida financeira</p>
       </header>
 
       <!-- ---------- 1. RESUMO (saldo, entradas, saídas) ----------
@@ -94,104 +94,104 @@
       <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-label="Resumo da conta">
 
         <!-- CARD MODELO (pronto): use ele como referência de estilo para os outros dois -->
-        <article class="rounded-xl bg-marca p-6 text-white shadow-sm sm:col-span-2 xl:col-span-1">
-          <p class="text-sm text-white/80">Saldo disponível</p>
+        <article class="rounded-xl bg-saldo/63 p-6 text-black sm:col-span-2 xl:col-span-1">
+          <p class="text-sm text-black">Saldo disponível</p>
           <p class="mt-2 text-3xl font-bold">R$ 8.450,00</p>
         </article>
 
         <!-- CARD ENTRADAS
              flex + items-center + gap-4: ícone à esquerda e textos à direita, centralizados na vertical -->
-        <article class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <!-- Espaço reservado do ícone: círculo de 48px (h-12 w-12), verde-claro, que não encolhe (shrink-0).
+        <article class="flex items-center gap-4 rounded-xl bg-card-entrada/63 p-6">
+          <!-- Espaço reservado do ícone: círculo de 48px (h-12 w-12), verde-transparente, que não encolhe (shrink-0).
                text-entrada: a cor que o SVG vai herdar quando você colar o ícone aqui. -->
-          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-marca-clara text-entrada">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-icone-entrada/18 text-icone-entrada">
             <!-- ícone seta ↑ (colar o SVG aqui no passo 4) -->
           </div>
           <div>
-            <p class="text-sm text-slate-500">Entradas do mês</p>
-            <p class="mt-1 text-2xl font-bold text-slate-900">R$ 9.200,00</p>
+            <p class="text-sm text-black">Entradas do mês</p>
+            <p class="mt-1 text-2xl font-bold text-black">R$ 9.200,00</p>
           </div>
         </article>
 
         <!-- CARD SAÍDAS: mesma estrutura do de Entradas; muda só o texto, o valor e as cores (vermelho) -->
-        <article class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-saida-clara text-saida">
+        <article class="flex items-center gap-4 rounded-xl bg-card-saida/63 p-6">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-icone-saida/18 text-saida">
             <!-- ícone seta ↓ (colar o SVG aqui no passo 4) -->
           </div>
           <div>
-            <p class="text-sm text-slate-500">Saídas do mês</p>
-            <p class="mt-1 text-2xl font-bold text-slate-900">R$ 750,00</p>
+            <p class="text-sm text-black">Saídas do mês</p>
+            <p class="mt-1 text-2xl font-bold text-black">R$ 750,00</p>
           </div>
         </article>
       </section>
 
       <!-- ---------- 2. ACESSO RÁPIDO ---------- -->
       <section>
-        <h2 class="mb-4 text-xl font-bold text-slate-900">Acesso rápido</h2>
+        <h2 class="mb-4 text-xl font-bold text-black">Acesso rápido</h2>
 
         <!-- 3 atalhos SEMPRE lado a lado (grid-cols-3): no Figma eles ficam em linha,
              e 3 colunas cabem em 375px com texto curto. Só o espaçamento cresce no desktop (md:gap-4).
              Cada atalho é um link (a), porque leva para outra página. -->
         <nav class="grid grid-cols-3 gap-3 md:gap-4" aria-label="Acesso rápido">
-          <a href="#" class="flex flex-col items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-center shadow-sm transition hover:border-marca hover:shadow-md md:p-6">
-            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-marca-clara text-marca">
+          <a href="#" class="flex flex-col items-center gap-3 rounded-xl bg-menu p-4 text-center transition hover:bg-menu-ativo md:p-6">
+            <div class="flex h-12 w-12 items-center justify-center rounded-full text-black">
               <!-- ícone cartão (colar o SVG aqui no passo 4) -->
             </div>
-            <span class="text-sm font-semibold text-slate-800 md:text-base">Pagar</span>
+            <span class="text-sm font-semibold text-black md:text-base">Pagar</span>
           </a>
-          <a href="#" class="flex flex-col items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-center shadow-sm transition hover:border-marca hover:shadow-md md:p-6">
-            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-marca-clara text-marca">
+          <a href="#" class="flex flex-col items-center gap-3 rounded-xl bg-menu p-4 text-center transition hover:bg-menu-ativo md:p-6">
+            <div class="flex h-12 w-12 items-center justify-center rounded-full text-black">
               <!-- ícone setas de transferência (colar o SVG aqui no passo 4) -->
             </div>
-            <span class="text-sm font-semibold text-slate-800 md:text-base">Transferir</span>
+            <span class="text-sm font-semibold text-black md:text-base">Transferir</span>
           </a>
-          <a href="#" class="flex flex-col items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-center shadow-sm transition hover:border-marca hover:shadow-md md:p-6">
-            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-marca-clara text-marca">
+          <a href="#" class="flex flex-col items-center gap-3 rounded-xl bg-menu p-4 text-center transition hover:bg-menu-ativo md:p-6">
+            <div class="flex h-12 w-12 items-center justify-center rounded-full text-black">
               <!-- ícone alvo (colar o SVG aqui no passo 4) -->
             </div>
-            <span class="text-sm font-semibold text-slate-800 md:text-base">Criar meta</span>
+            <span class="text-sm font-semibold text-black md:text-base">Criar meta</span>
           </a>
         </nav>
       </section>
 
       <!-- ---------- 3. ÚLTIMAS MOVIMENTAÇÕES ---------- -->
-      <section class="rounded-xl bg-white p-5 shadow-sm md:p-6">
+      <section class="rounded-xl bg-lista p-5 md:p-6">
         <div class="mb-4 flex items-center justify-between">
-          <h2 class="text-xl font-bold text-slate-900">Últimas movimentações</h2>
-          <a href="#" class="whitespace-nowrap text-sm font-semibold text-marca hover:underline">Ver extrato ›</a>
+          <h2 class="text-xl font-bold text-black">Últimas movimentações</h2>
+          <a href="#" class="whitespace-nowrap text-sm font-semibold text-black hover:underline">Ver extrato ›</a>
         </div>
 
         <!-- Lista de movimentações (ul com 3 li).
              divide-y: linha divisória entre os itens, sem precisar de borda em cada um.
              No celular: nome em cima e data embaixo (bloco). A partir de 1024px (lg:flex): nome e data na mesma linha. -->
-        <ul class="divide-y divide-slate-100">
+        <ul class="divide-y divide-divisor">
           <li class="flex items-center gap-3 py-3 md:gap-4">
-            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-marca-clara text-entrada">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-icone-entrada/10 text-icone-entrada">
               <!-- ícone maleta (colar o SVG aqui no passo 4) -->
             </div>
             <div class="min-w-0 flex-1 md:flex md:items-center md:justify-between md:gap-4">
-              <p class="font-medium text-slate-800">Salário</p>
-              <time datetime="2026-10-07" class="text-sm text-slate-500">07 out. 2026</time>
+              <p class="font-medium text-black">Salário</p>
+              <time datetime="2026-10-07" class="text-sm text-black">07 out. 2026</time>
             </div>
             <p class="shrink-0 font-semibold text-entrada md:w-36 md:text-right">+ R$ 9.200,00</p>
           </li>
           <li class="flex items-center gap-3 py-3 md:gap-4">
-            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-saida-clara text-saida">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-icone-saida/10 text-saida">
               <!-- ícone raio (colar o SVG aqui no passo 4) -->
             </div>
             <div class="min-w-0 flex-1 md:flex md:items-center md:justify-between md:gap-4">
-              <p class="font-medium text-slate-800">Conta de energia</p>
-              <time datetime="2026-10-06" class="text-sm text-slate-500">06 out. 2026</time>
+              <p class="font-medium text-black">Conta de energia</p>
+              <time datetime="2026-10-06" class="text-sm text-black">06 out. 2026</time>
             </div>
             <p class="shrink-0 font-semibold text-saida md:w-36 md:text-right">− R$ 180,00</p>
           </li>
           <li class="flex items-center gap-3 py-3 md:gap-4">
-            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-saida-clara text-saida">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-icone-saida/10 text-saida">
               <!-- ícone seta diagonal (colar o SVG aqui no passo 4) -->
             </div>
             <div class="min-w-0 flex-1 md:flex md:items-center md:justify-between md:gap-4">
-              <p class="font-medium text-slate-800">Transferência enviada</p>
-              <time datetime="2026-10-05" class="text-sm text-slate-500">05 out. 2026</time>
+              <p class="font-medium text-black">Transferência enviada</p>
+              <time datetime="2026-10-05" class="text-sm text-black">05 out. 2026</time>
             </div>
             <p class="shrink-0 font-semibold text-saida md:w-36 md:text-right">− R$ 570,00</p>
           </li>
