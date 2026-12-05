@@ -128,9 +128,29 @@
       <section>
         <h2 class="mb-4 text-xl font-bold text-slate-900">Acesso rápido</h2>
 
-        <!-- TODO (você): 3 botões (Pagar, Transferir, Criar meta), cada um um link (a) com ícone + texto.
-             Dica: pense em quantas colunas ficam boas no celular. 3 cabem lado a lado em 375px?
-             Teste e decida entre grid-cols-3 direto ou grid-cols-1 + md:grid-cols-3. -->
+        <!-- 3 atalhos SEMPRE lado a lado (grid-cols-3): no Figma eles ficam em linha,
+             e 3 colunas cabem em 375px com texto curto. Só o espaçamento cresce no desktop (md:gap-4).
+             Cada atalho é um link (a), porque leva para outra página. -->
+        <nav class="grid grid-cols-3 gap-3 md:gap-4" aria-label="Acesso rápido">
+          <a href="#" class="flex flex-col items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-center shadow-sm transition hover:border-marca hover:shadow-md md:p-6">
+            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-marca-clara text-marca">
+              <!-- ícone cartão (colar o SVG aqui no passo 4) -->
+            </div>
+            <span class="text-sm font-semibold text-slate-800 md:text-base">Pagar</span>
+          </a>
+          <a href="#" class="flex flex-col items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-center shadow-sm transition hover:border-marca hover:shadow-md md:p-6">
+            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-marca-clara text-marca">
+              <!-- ícone setas de transferência (colar o SVG aqui no passo 4) -->
+            </div>
+            <span class="text-sm font-semibold text-slate-800 md:text-base">Transferir</span>
+          </a>
+          <a href="#" class="flex flex-col items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-center shadow-sm transition hover:border-marca hover:shadow-md md:p-6">
+            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-marca-clara text-marca">
+              <!-- ícone alvo (colar o SVG aqui no passo 4) -->
+            </div>
+            <span class="text-sm font-semibold text-slate-800 md:text-base">Criar meta</span>
+          </a>
+        </nav>
       </section>
 
       <!-- ---------- 3. ÚLTIMAS MOVIMENTAÇÕES ---------- -->
