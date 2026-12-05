@@ -549,6 +549,12 @@
     .md\:flex {
       display: flex;
     }
+    .md\:h-16 {
+      height: calc(var(--spacing) * 16);
+    }
+    .md\:w-16 {
+      width: calc(var(--spacing) * 16);
+    }
     .md\:w-36 {
       width: calc(var(--spacing) * 36);
     }
