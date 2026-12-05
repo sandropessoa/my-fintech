@@ -94,19 +94,38 @@
            3 colunas só a partir de xl (1280px), quando sobra espaço ao lado da barra lateral. -->
       <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-label="Resumo da conta">
 
-        <!-- CARD MODELO (pronto): use ele como referência de estilo para os outros dois -->
-        <article class="rounded-xl bg-saldo/63 p-6 text-black sm:col-span-2 xl:col-span-1">
+        <!-- CARD SALDO com botão de privacidade (olho), SEM JavaScript.
+             Mesma técnica do menu ☰: um checkbox guarda o estado "oculto/visível".
+             - group: marca o card como "grupo", para os filhos reagirem ao estado dele.
+             - group-has-checked: vale quando o card TEM um checkbox marcado dentro.
+             - peer / peer-checked: o valor reage ao checkbox, que é irmão anterior dele. -->
+        <article class="group relative rounded-xl bg-saldo/63 p-6 text-black sm:col-span-2 xl:col-span-1">
+          <!-- O interruptor. sr-only: invisível, mas ainda alcançável pelo teclado (Tab + Espaço). -->
+          <input type="checkbox" id="ocultar-saldo" class="peer sr-only">
+
+          <!-- O botão do olho. Mostra o olho aberto OU o olho riscado, conforme o estado. -->
+          <label for="ocultar-saldo" class="absolute right-5 top-5 cursor-pointer rounded-lg p-1 text-white hover:bg-white/20 peer-focus-visible:ring-2 peer-focus-visible:ring-black" title="Mostrar/ocultar saldo">
+            <span class="sr-only">Mostrar ou ocultar saldo</span>
+            <!-- Olho aberto (do Figma): aparece quando o checkbox NÃO está marcado -->
+            <svg class="h-8 w-8 group-has-checked:hidden" viewBox="0 0 34 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.83331 16C2.83331 16 7.79165 6.66666 17 6.66666C26.2083 6.66666 31.1666 16 31.1666 16C31.1666 16 26.2083 25.3333 17 25.3333C7.79165 25.3333 2.83331 16 2.83331 16Z"/><path d="M21.25 16C21.25 18.2091 19.3472 20 17 20C14.6528 20 12.75 18.2091 12.75 16C12.75 13.7909 14.6528 12 17 12C19.3472 12 21.25 13.7909 21.25 16Z"/></svg>
+            <!-- Olho riscado: mesmo olho + uma linha diagonal. Aparece quando o checkbox ESTÁ marcado -->
+            <svg class="hidden h-8 w-8 group-has-checked:block" viewBox="0 0 34 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.83331 16C2.83331 16 7.79165 6.66666 17 6.66666C26.2083 6.66666 31.1666 16 31.1666 16C31.1666 16 26.2083 25.3333 17 25.3333C7.79165 25.3333 2.83331 16 2.83331 16Z"/><path d="M21.25 16C21.25 18.2091 19.3472 20 17 20C14.6528 20 12.75 18.2091 12.75 16C12.75 13.7909 14.6528 12 17 12C19.3472 12 21.25 13.7909 21.25 16Z"/><path d="M5 3L29 29"/></svg>
+          </label>
+
           <p class="text-sm text-black">Saldo disponível</p>
-          <p class="mt-2 text-3xl font-bold">R$ 8.450,00</p>
+          <!-- Valor real: some quando o checkbox está marcado -->
+          <p class="mt-2 text-3xl font-bold peer-checked:hidden">R$ 8.450,00</p>
+          <!-- Valor mascarado: só aparece quando o checkbox está marcado -->
+          <p class="mt-2 hidden text-3xl font-bold tracking-widest peer-checked:block" aria-label="Saldo oculto">R$ ••••••</p>
         </article>
 
         <!-- CARD ENTRADAS
              flex + items-center + gap-4: ícone à esquerda e textos à direita, centralizados na vertical -->
         <article class="flex items-center gap-4 rounded-xl bg-card-entrada/63 p-6">
-          <!-- Espaço reservado do ícone: círculo de 48px (h-12 w-12), verde-transparente, que não encolhe (shrink-0).
-               text-entrada: a cor que o SVG vai herdar quando você colar o ícone aqui. -->
+          <!-- Círculo de 48px (h-12 w-12), verde-transparente, que não encolhe (shrink-0).
+               text-icone-entrada: a cor que o SVG herda pelo currentColor. -->
           <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-icone-entrada/18 text-icone-entrada">
-            <!-- ícone seta ↑ (colar o SVG aqui no passo 4) -->
+            <svg class="h-8 w-8" viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 26.6667V5.33334M22.5 13.3333L15 5.33334L7.5 13.3333"/></svg>
           </div>
           <div>
             <p class="text-sm text-black">Entradas do mês</p>
@@ -117,7 +136,7 @@
         <!-- CARD SAÍDAS: mesma estrutura do de Entradas; muda só o texto, o valor e as cores (vermelho) -->
         <article class="flex items-center gap-4 rounded-xl bg-card-saida/63 p-6">
           <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-icone-saida/18 text-saida">
-            <!-- ícone seta ↓ (colar o SVG aqui no passo 4) -->
+            <svg class="h-8 w-8" viewBox="0 0 30 31" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5.16666V25.8333M22.5 18.0833L15 25.8333L7.5 18.0833"/></svg>
           </div>
           <div>
             <p class="text-sm text-black">Saídas do mês</p>
