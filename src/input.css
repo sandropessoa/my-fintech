@@ -1,0 +1,17 @@
+/* Arquivo-fonte do Tailwind. NÃO é ele que o HTML usa.
+   O HTML usa dist/css/styles.css, que é gerado a partir deste arquivo.
+   Sempre que você usar uma classe nova no HTML, gere o style.css de novo (veja o README). */
+
+@import "tailwindcss";
+
+/* Identidade visual da Fintech, tirada do Figma.
+   Cada cor aqui vira classe: bg-marca, text-marca, bg-marca-clara, text-entrada etc. */
+@theme {
+  --color-marca: #0e7a5a;        /* verde principal (card de saldo, botões, item ativo) */
+  --color-marca-escura: #0a5c44; /* hover */
+  --color-marca-clara: #e3f3ec;  /* fundo do item ativo do menu e ícones de entrada */
+  --color-fundo: #f4f6f8;        /* fundo da página */
+  --color-entrada: #0e7a5a;      /* valores positivos */
+  --color-saida: #c0262d;        /* valores negativos */
+  --color-saida-clara: #fde8e8;  /* fundo dos ícones de saída */
+}

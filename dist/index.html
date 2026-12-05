@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Fintech | Início</title>
+  <!-- CSS gerado pelo Tailwind (arquivo local: funciona sem internet) -->
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<!-- MOBILE FIRST: as classes sem prefixo valem para todas as telas.
+     As classes com md: só passam a valer a partir de 768px. -->
+<body class="bg-fundo text-slate-800 antialiased">
+
+  <!-- No celular: um embaixo do outro (barra no topo, conteúdo abaixo).
+       No desktop (md:flex): barra à esquerda, conteúdo à direita. -->
+  <div class="md:flex md:min-h-screen">
+
+    <!-- ===================== BARRA LATERAL ===================== -->
+    <aside class="bg-white border-b border-slate-200 md:w-64 md:shrink-0 md:border-b-0 md:border-r md:flex md:flex-col">
+
+      <!-- Topo: logo + botão ☰ (o botão some no desktop com md:hidden) -->
+      <div class="flex items-center justify-between px-5 py-4 md:py-6">
+        <a href="index.html" class="text-2xl font-bold text-slate-900">My Fintech</a>
+
+        <!-- O label é o "botão". Clicar nele = clicar no checkbox de id="menu". -->
+        <label for="menu" class="cursor-pointer rounded-lg p-2 hover:bg-slate-100 md:hidden" aria-label="Abrir menu">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </label>
+      </div>
+
+      <!-- O "interruptor" escondido. Precisa vir ANTES do nav e ter o mesmo pai. -->
+      <input type="checkbox" id="menu" class="peer hidden">
+
+      <!-- Menu: escondido no celular (hidden), aparece quando o checkbox é marcado
+           (peer-checked:block) e fica sempre visível no desktop (md:block). -->
+      <nav class="hidden px-3 pb-4 peer-checked:block md:block md:flex-1">
+        <ul class="space-y-1">
+          <li>
+            <!-- Item ATIVO: fundo verde-claro + texto verde -->
+            <a href="index.html" class="flex items-center gap-3 rounded-lg bg-marca-clara px-3 py-2.5 font-semibold text-marca">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+              Início
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 hover:bg-slate-100">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M6 3h9l4 4v14H6z"/><path stroke-linecap="round" d="M9 12h7M9 16h7M9 8h3"/></svg>
+              Extrato
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 hover:bg-slate-100">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+              Pagamentos
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 hover:bg-slate-100">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8h15l-4-4M20 16H5l4 4"/></svg>
+              Transferências
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 hover:bg-slate-100">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+              Metas financeiras
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Usuário no rodapé da barra: só aparece no desktop -->
+      <div class="hidden items-center gap-3 border-t border-slate-200 px-5 py-4 md:flex">
+        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 text-sm font-semibold">SP</span>
+        <span class="text-sm font-medium">Sandro Pessoa</span>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTEÚDO ===================== -->
+    <main class="flex-1 space-y-8 p-5 md:p-10">
+
+      <!-- Título da página -->
+      <header>
+        <h1 class="text-3xl font-bold text-slate-900 md:text-4xl">Início</h1>
+        <p class="mt-1 text-slate-500">Acompanhe sua vida financeira</p>
+      </header>
+
+      <!-- ---------- 1. RESUMO (saldo, entradas, saídas) ----------
+           1 coluna no celular, 3 colunas a partir de md. -->
+      <section class="grid grid-cols-1 gap-4 md:grid-cols-3" aria-label="Resumo da conta">
+
+        <!-- CARD MODELO (pronto): use ele como referência de estilo para os outros dois -->
+        <article class="rounded-xl bg-marca p-6 text-white shadow-sm">
+          <p class="text-sm text-white/80">Saldo disponível</p>
+          <p class="mt-2 text-3xl font-bold">R$ 8.450,00</p>
+        </article>
+
+        <!-- TODO (você): card "Entradas do mês" — R$ 9.200,00
+             Dica: fundo branco (bg-white), borda/sombra suave, ícone ↑ num círculo bg-marca-clara text-entrada. -->
+
+        <!-- TODO (você): card "Saídas do mês" — R$ 750,00
+             Dica: igual ao de entradas, mas com bg-saida-clara e text-saida. -->
+      </section>
+
+      <!-- ---------- 2. ACESSO RÁPIDO ---------- -->
+      <section>
+        <h2 class="mb-4 text-xl font-bold text-slate-900">Acesso rápido</h2>
+
+        <!-- TODO (você): 3 botões (Pagar, Transferir, Criar meta), cada um um link (a) com ícone + texto.
+             Dica: pense em quantas colunas ficam boas no celular. 3 cabem lado a lado em 375px?
+             Teste e decida entre grid-cols-3 direto ou grid-cols-1 + md:grid-cols-3. -->
+      </section>
+
+      <!-- ---------- 3. ÚLTIMAS MOVIMENTAÇÕES ---------- -->
+      <section class="rounded-xl bg-white p-5 shadow-sm md:p-6">
+        <div class="mb-4 flex items-center justify-between">
+          <h2 class="text-xl font-bold text-slate-900">Últimas movimentações</h2>
+          <a href="#" class="whitespace-nowrap text-sm font-semibold text-marca hover:underline">Ver extrato ›</a>
+        </div>
+
+        <!-- TODO (você): lista (ul) com 3 itens (li):
+               Salário            07 out. 2026   + R$ 9.200,00  (verde)
+               Conta de energia   06 out. 2026   − R$ 180,00    (vermelho)
+               Transferência env. 05 out. 2026   − R$ 570,00    (vermelho)
+             Dica: cada li com flex, items-center, justify-between e uma linha divisória (divide-y no ul).
+             No celular, a data pode ficar embaixo do nome para não apertar. -->
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>
